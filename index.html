@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harry Potter Magic Site</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#6d5093,#6d4691);
+    color:white;
+    transition:0.8s;
+    overflow-x:hidden;
+}
+
+.light{
+    background:linear-gradient(135deg,#f3e8ff,#e9d5ff);
+    color:#111;
+}
+
+header{
+    text-align:center;
+    padding:80px 20px;
+}
+
+h1{
+    font-size:55px;
+}
+
+h2{
+    text-align:center;
+    margin-top:50px;
+}
+
+nav{
+    text-align:center;
+    padding:15px;
+    background:#261628;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav a{
+    color:#f3dcff;
+    margin:15px;
+    text-decoration:none;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:white;
+}
+
+button{
+    padding:12px 22px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+    color:white;
+    background:linear-gradient(135deg,#cdb4ff,#ffc8dd);
+    box-shadow:0 0 15px rgba(255,255,255,0.3);
+    animation:glowPulse 2s infinite;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:
+    0 0 10px #cdb4ff,
+    0 0 25px #ffc8dd,
+    0 0 40px #ffc8dd;
+}
+
+@keyframes glowPulse{
+    0%{
+        box-shadow:0 0 5px #cdb4ff;
+    }
+
+    50%{
+        box-shadow:0 0 25px #ffc8dd;
+    }
+
+    100%{
+        box-shadow:0 0 5px #cdb4ff;
+    }
+}
+
+#dom button:nth-of-type(1){
+    background:#ae0001;
+}
+
+#dom button:nth-of-type(2){
+    background:#2a623d;
+}
+
+#dom button:nth-of-type(3){
+    background:#222f5b;
+}
+
+#dom button:nth-of-type(4){
+    background:#ecb939;
+    color:#111;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    padding:20px;
+}
+
+.card{
+    width:230px;
+    padding:20px;
+    border-radius:15px;
+    background:#4d316e;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+    transform:scale(1.06);
+    box-shadow:0 0 20px #cdb4ff;
+}
+
+.light .card{
+    background:white;
+    color:#222;
+}
+
+#houseResult{
+    text-align:center;
+    font-size:28px;
+    margin-top:20px;
+}
+
+.spark{
+    position:fixed;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    pointer-events:none;
+    background:radial-gradient(circle,#fff,#cdb4ff,transparent);
+    animation:sparkAnim 1s linear forwards;
+    z-index:9999;
+}
+
+@keyframes sparkAnim{
+    to{
+        transform:translateY(-120px) translateX(30px);
+        opacity:0;
+    }
+}
+
+#popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.popup-content{
+    background:#e9d9ff;
+    color:#222;
+    width:80%;
+    max-width:500px;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    animation:popupAnim 0.4s;
+}
+
+.popup-content img{
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+@keyframes popupAnim{
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.close{
+    float:right;
+    font-size:30px;
+    cursor:pointer;
+}
+footer{
+    text-align:center;
+    padding:30px;
+    margin-top:40px;
+    background:#261628;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Świat Harry’ego Pottera 🧙‍♂️</h1>
+
+<button onclick="toggleTheme()">🌙 Zmień motyw</button>
+<button onclick="magic()">✨ Rzuć zaklęcie</button>
+
+</header>
+
+<nav>
+<a href="#fakty">Ciekawostki</a>
+<a href="#dom">Wybierz dom</a>
+</nav>
+
+<section id="dom">
+
+<h2>🎮 Wybierz swój dom</h2>
+
+<button onclick="chooseHouse('Gryffindor')">Gryffindor</button>
+<button onclick="chooseHouse('Slytherin')">Slytherin</button>
+<button onclick="chooseHouse('Ravenclaw')">Ravenclaw</button>
+<button onclick="chooseHouse('Hufflepuff')">Hufflepuff</button>
+
+<div id="houseResult"></div>
+
+</section>
+
+<section id="fakty">
+
+<h2>✨ Mega ciekawostki</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openPopup(
+'Hogwart',
+'Hogwart to szkoła magii założona ponad 1000 lat temu.',
+'https://photobooth.cdn.sports.ru/preset/post/3/41/57f9bfb55470fa3bd6b40f073f679.jpeg'
+)">
+Hogwart ma ponad 1000 lat
+</div>
+
+<!-- ВСТАВЬ ЭТО ВНУТРЬ <div class="cards"> -->
+
+<div class="card" onclick="openPopup(
+'Ukraiński Żelaznobrzuch',
+'Ukraiński Żelaznobrzuch był jednym z największych smoków świata.',
+'https://cdn.fantastikcanavarlar.com/wp-content/uploads/2021/11/Ejderha.jpg'
+)">
+Ukraiński Żelaznobrzuch był ogromnym smokiem
+</div>
+
+<div class="card" onclick="openPopup(
+'Aberforth Dumbledore',
+'Aberforth był bratem Albusa Dumbledore’a i pomagał Gwardii Dumbledore’a.',
+'https://www.cultjer.com/img/ug_video/2014_old_video/harrypotter7part2_ciaranhindsaberforthdumbledore_hd.jpg'
+)">
+Aberforth pomagał Gwardii Dumbledore’a
+</div>
+
+<div class="card" onclick="openPopup(
+'Zakazany Las',
+'Zakazany Las był pełen magicznych stworzeń i niebezpieczeństw.',
+'https://wallpaperbat.com/img/375013-dark-forest-19-the-art-mad.jpg'
+)">
+Zakazany Las był bardzo niebezpieczny
+</div>
+
+<div class="card" onclick="openPopup(
+'Hogwart',
+'Hogwart miał 142 schody, tajne przejścia i wiele sekretów.',
+'https://photobooth.cdn.sports.ru/preset/post/3/41/57f9bfb55470fa3bd6b40f073f679.jpeg'
+)">
+Hogwart miał wiele tajemnic
+</div>
+
+<div class="card" onclick="openPopup(
+'Opalooki',
+'Opalooki były spokojnymi smokami pochodzącymi z Nowej Zelandii.',
+'https://vignette.wikia.nocookie.net/harrypotter/images/c/c7/Dragon.png/revision/latest?cb=20160830224042&path-prefix=pt-br'
+)">
+Opalooki były spokojnymi smokami
+</div>
+
+<div class="card" onclick="openPopup(
+'Aurorzy',
+'Aurorzy walczyli z czarną magią i chronili świat czarodziejów.',
+'https://www.comingsoon.net/wp-content/uploads/sites/3/2023/04/harry-potter-side-characters.png?w=1024'
+)">
+Aurorzy ścigali mrocznych czarodziejów
+</div>
+
+<div class="card" onclick="openPopup(
+'Eliksir krwi',
+'Eliksir pomógł uratować Artura Weasleya po ataku Nagini.',
+'https://monsteriada.pl/2020-large_default/szklanka-eliksir-harry-potter.jpg'
+)">
+Istniał eliksir leczący utratę krwi
+</div>
+
+<div class="card" onclick="openPopup(
+'Kotły',
+'Kotły służyły do warzenia mikstur i były odporne na wybuchy.',
+'https://abrakadabra.fun/uploads/posts/2022-02/1644292655_24-abrakadabra-fun-p-zoti-garri-potter-lektsii-50.jpg'
+)">
+Kotły były magiczne
+</div>
+
+<div class="card" onclick="openPopup(
+'Tłuczki',
+'Tłuczki próbowały zrzucić graczy z mioteł podczas quidditcha.',
+'https://cdna.artstation.com/p/assets/images/images/052/281/304/large/brandon-sagraves-quaffel0000.jpg?1659412203'
+)">
+Tłuczki były niebezpieczne
+</div>
+
+<div class="card" onclick="openPopup(
+'Azkaban',
+'Azkaban był więzieniem pilnowanym przez dementorów.',
+'https://image.tmdb.org/t/p/original/3nVXrHKRPfplMLtaOZDR9BvAo3R.jpg'
+)">
+Azkaban był straszliwym więzieniem
+</div>
+
+<div class="card" onclick="openPopup(
+'Albus Severus Potter',
+'Albus trafił do Slytherinu i zaprzyjaźnił się ze Scorpiusem.',
+'https://th.bing.com/th/id/R.848a5d2709a1ce340fd4c362b61ddded?rik=OYNLGAI2UmWedA&pid=ImgRaw&r=0'
+)">
+Syn Harry’ego trafił do Slytherinu
+</div>
+
+<div class="card" onclick="openPopup(
+'Pani Figg',
+'Pani Figg była charłakiem pilnującym Harry’ego.',
+'https://images.ctfassets.net/usf1vwtuqyxm/28pxhzFLwxux4IpxE6NFKA/9c7ccdd51c866842b2628ac2825bbc85/arabella-figg_1_1800x1248.png?h=416&w=600&fit=pad'
+)">
+Pani Figg obserwowała Harry’ego
+</div>
+
+<div class="card" onclick="openPopup(
+'Mikstura postarzająca',
+'Fred i George użyli jej podczas Turnieju Trójmagicznego.',
+'https://i.pinimg.com/originals/2d/46/1c/2d461caa91302f9c34cb0e3c784d8cf6.jpg'
+)">
+Istniała mikstura postarzająca
+</div>
+
+<div class="card" onclick="openPopup(
+'Arnold',
+'Arnold był małym Pigmejowym Pufem Ginny.',
+'https://fwmedia.fandomwire.com/wp-content/uploads/2025/07/01073534/IMG_5081-758x379.png'
+)">
+Ginny miała Pigmejowego Pufa
+</div>
+
+<div class="card" onclick="openPopup(
+'Piwo kremowe',
+'Piwo kremowe było ulubionym napojem czarodziejów.',
+'https://vl-media.fr/wp-content/uploads/2017/02/Trio_aux_Trois_Balais.jpg'
+)">
+Piwo kremowe było bardzo popularne
+</div>
+
+<div class="card" onclick="openPopup(
+'Walijski Zielony Smok',
+'Walijski Zielony Smok mieszkał głównie w górach Walii.',
+'https://vignette.wikia.nocookie.net/harrypotter/images/c/c7/Dragon.png/revision/latest?cb=20160830224042&path-prefix=pt-br'
+)">
+Walijski smok był łagodny
+</div>
+
+<div class="card" onclick="openPopup(
+'Nieśmiałek',
+'Nieśmiałki ukrywały się w drzewach i otwierały zamki.',
+'https://i.pinimg.com/originals/35/b9/0d/35b90d10a35785542399e97f57869f10.png'
+)">
+Nieśmiałki pilnowały drzew
+</div>
+
+<div class="card" onclick="openPopup(
+'Profesor Binns',
+'Profesor Binns nauczał nawet po swojej śmierci.',
+'https://static.wikia.nocookie.net/harrypotter/images/1/19/Ghost_in_Gryffindor_common_room_POAF.jpg/revision/latest?cb=20110705153456'
+)">
+Profesor Binns był duchem
+</div>
+
+<div class="card" onclick="openPopup(
+'Dobby',
+'Dobby był oddanym przyjacielem Harry’ego.',
+'https://img-cdn.publive.online/fit-in/1280x960/filters:format(webp)/indigomusic/media/post_attachments/wp-content/uploads/2025/05/The-Moral-Compass-of-the-Wizarding-World-What-We-Can-Learn-from-Dobby.png'
+)">
+Dobby uwolnił się dzięki skarpetce
+</div>
+
+<div class="card" onclick="openPopup(
+'Sowy',
+'Sowy w filmach naprawdę przechodziły specjalny trening.',
+'https://storage.pubble.nl/9ed0159c/content/2021/12/45ce9e82-95ab-4292-aacc-84085979dabf_thumb1920.jpg'
+)">
+Sowy były trenowane przez 6 miesięcy
+</div>
+
+<div class="card" onclick="openPopup(
+'Ron Weasley',
+'Ron miał umrzeć w jednej z książek, ale Rowling zmieniła plany.',
+'https://th.bing.com/th/id/R.04173e092ee094bb4b236289c6787f8f?rik=hE66L2y8SfRz7g&riu=http%3a%2f%2fwww.the-leaky-cauldron.org%2fwp-content%2fuploads%2fassets%2fRonald-Weasley-Wallpaper-ronald-weasley-25505490-1024-768.jpg'
+)">
+Ron prawie zginął w książce
+</div>
+
+<div class="card" onclick="openPopup(
+'Zwierciadło Ain Eingarp',
+'Dumbledore naprawdę widział swoją rodzinę.',
+'https://i.pinimg.com/originals/ae/8b/d8/ae8bd8719ed11805639da77888e18241.jpg'
+)">
+Dumbledore skłamał o skarpetkach
+</div>
+
+<div class="card" onclick="openPopup(
+'Kieł',
+'Kieł wyglądał groźnie, ale był bardzo łagodny.',
+'https://m.media-amazon.com/images/M/MV5BYTUwM2RhYjMtYzU4Ni00NWEwLWI2ODktOTExMDczYjAyNGZhXkEyXkFqcGc@._V1_FMjpg_UX1280_.jpg'
+)">
+Kieł był łagodnym psem
+</div>
+
+<div class="card" onclick="openPopup(
+'Hardodziob',
+'Hardodziob był dumnym hipogryfem Hagrida.',
+'https://i.ytimg.com/vi/cKqzN43rGhU/maxresdefault.jpg'
+)">
+Hardodziob był dumnym hipogryfem
+</div>
+
+<div class="card" onclick="openPopup(
+'Puszek',
+'Puszek zasypiał, gdy ktoś grał muzykę.',
+'https://i.pinimg.com/originals/65/80/8d/65808d87d54956d80d58f3b17f69ae69.jpg'
+)">
+Puszek zasypiał przy muzyce
+</div>
+
+<div class="card" onclick="openPopup(
+'Daniel Radcliffe',
+'Daniel Radcliffe nosił ponad 150 par identycznych okularów.',
+'https://laregledujeu.org/files/2015/04/harry-potter.jpg'
+)">
+Daniel nosił ponad 150 par okularów
+</div>
+
+<div class="card" onclick="openPopup(
+'Emma Watson',
+'Emma Watson prawie zrezygnowała z roli Hermiony.',
+'https://img.chilango.com/2016/04/hermione-granger.jpg'
+)">
+Emma Watson prawie odeszła z filmu
+</div>
+
+<div class="card" onclick="openPopup(
+'Rupert Grint',
+'Rupert wysłał rap, aby zdobyć rolę Rona.',
+'https://statico.soapcentral.com/editor/2024/12/ff2d4-17355810235211-1920.jpg?w=1200'
+)">
+Rupert Grint wysłał rap na casting
+</div>
+
+<div class="card" onclick="openPopup(
+'Hedwiga',
+'Hedwigę grało kilka różnych sów.',
+'https://static1.srcdn.com/wordpress/wp-content/uploads/2019/09/Harry-Potter-Hedwig-Sitting.jpg'
+)">
+Hedwigę grało kilka różnych sów
+</div>
+
+<div class="card" onclick="openPopup(
+'Wielka Sala',
+'Wielka Sala była prawdziwą dekoracją filmową.',
+'https://wallpapercave.com/wp/wp8059198.png'
+)">
+Wielka Sala była prawdziwa
+</div>
+
+<div class="card" onclick="openPopup(
+'Blizna Harry’ego',
+'Blizna Harry’ego była naklejana tysiące razy.',
+'https://i.pinimg.com/736x/22/37/41/223741be42d6c57e5bd3c26baba864fd.jpg'
+)">
+Blizna Harry’ego była naklejana tysiące razy
+</div> 
+
+<div class="card" onclick="openPopup(
+'Dementorzy',
+'Dementorzy symbolizują depresję według Rowling.',
+'https://segredosdomundo.r7.com/wp-content/uploads/2020/04/dementadores-origem-habilidades-e-curiosidades-sobre-as-criaturas-2.jpg'
+)">
+Dementorzy symbolizują depresję
+</div>
+
+<div class="card" onclick="openPopup(
+'Zakazany Las',
+'Zakazany Las był pełen magicznych stworzeń.',
+'https://wallpaperbat.com/img/375013-dark-forest-19-the-art-mad.jpg'
+)">
+Zakazany Las był bardzo niebezpieczny
+</div>
+
+<div class="card" onclick="openPopup(
+'Dobby',
+'Dobby był wiernym przyjacielem Harry’ego.',
+'https://img-cdn.publive.online/fit-in/1280x960/filters:format(webp)/indigomusic/media/post_attachments/wp-content/uploads/2025/05/The-Moral-Compass-of-the-Wizarding-World-What-We-Can-Learn-from-Dobby.png'
+)">
+Dobby uwolnił się dzięki skarpetce
+</div>
+
+<div class="card" onclick="openPopup(
+'Quidditch',
+'Quidditch miał bardzo dziwne zasady specjalnie dla fanów.',
+'https://insidethemagic.net/wp-content/uploads/2021/12/harry-potter-playing-quidditch-on-broom.jpeg'
+)">
+Quidditch był szalonym sportem
+</div>
+
+<div class="card" onclick="openPopup(
+'Daniel Radcliffe',
+'Daniel Radcliffe nosił ponad 150 par identycznych okularów.',
+'https://laregledujeu.org/files/2015/04/harry-potter.jpg'
+)">
+Daniel nosił ponad 150 par okularów
+</div>
+
+<div class="card" onclick="openPopup(
+'Emma Watson',
+'Emma Watson prawie zrezygnowała z roli Hermiony.',
+'https://img.chilango.com/2016/04/hermione-granger.jpg'
+)">
+Emma Watson prawie odeszła z filmu
+</div>
+
+<div class="card" onclick="openPopup(
+'Wielka Sala',
+'Wielka Sala była prawdziwą dekoracją filmową.',
+'https://wallpapercave.com/wp/wp8059198.png'
+)">
+Wielka Sala była prawdziwa
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>Fan site ✨</p>
+</footer>
+
+<!-- POPUP -->
+
+<div id="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closePopup()">&times;</span>
+
+<h2 id="popup-title"></h2>
+
+<p id="popup-text"></p>
+
+<img id="popup-img" src="">
+
+</div>
+
+</div>
+
+<script>
+
+/* THEME */
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+/* MAGIC */
+
+function magic(){
+
+    for(let i=0;i<30;i++){
+
+        let spark=document.createElement("div");
+
+        spark.className="spark";
+
+        spark.style.left=Math.random()*window.innerWidth+"px";
+        spark.style.top=Math.random()*window.innerHeight+"px";
+
+        document.body.appendChild(spark);
+
+        setTimeout(()=>{
+            spark.remove();
+        },1000);
+    }
+}
+
+/* HOUSE */
+
+function chooseHouse(house){
+
+    document.getElementById("houseResult").innerHTML =
+    "Twój dom to: <b>" + house + "</b> 🧙‍♂️";
+}
+
+/* POPUP */
+
+function openPopup(title,text,img){
+
+    document.getElementById("popup").style.display="flex";
+
+    document.getElementById("popup-title").innerText=title;
+
+    document.getElementById("popup-text").innerText=text;
+
+    document.getElementById("popup-img").src=img;
+}
+
+/* CLOSE POPUP */
+
+function closePopup(){
+
+    document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
